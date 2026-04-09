@@ -1,0 +1,6 @@
+  # 删除旧的public目录内容，复制新的
+  rm -rf /root/document-platform/server2/public/*
+  cp -r /root/document-platform/client/dist/* /root/document-platform/server2/public/
+
+  # 重启服务
+  pm2 restart document-platform
