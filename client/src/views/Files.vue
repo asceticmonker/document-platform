@@ -458,4 +458,40 @@ onMounted(() => {
 .upload-area {
   text-align: center;
 }
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .file-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .file-card {
+    padding: 14px;
+  }
+
+  .file-icon {
+    font-size: 36px !important;
+  }
+
+  .file-name {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .file-meta {
+    font-size: 11px;
+  }
+}
 </style>

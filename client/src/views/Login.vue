@@ -132,4 +132,22 @@ const handleSubmit = async () => {
   text-align: center;
   color: #666;
 }
+
+/* 手机端适配 */
+@media (max-width: 480px) {
+  .login-box {
+    width: 90%;
+    padding: 24px 20px;
+    margin: 0 16px;
+  }
+
+  .login-box h1 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+}
 </style>

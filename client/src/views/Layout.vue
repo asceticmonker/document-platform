@@ -3,11 +3,15 @@
     <!-- 顶部导航栏 -->
     <header class="header">
       <div class="header-left">
+        <!-- 手机端菜单按钮 -->
+        <button class="menu-toggle" @click="showMobileMenu = true">
+          <el-icon><Menu /></el-icon>
+        </button>
         <div class="logo">
           <el-icon :size="24" color="#0066ff"><Collection /></el-icon>
           <span class="logo-text">家乐园工具集合</span>
         </div>
-        <nav class="nav-menu">
+        <nav class="nav-menu pc-only">
           <a
             v-for="item in navItems"
             :key="item.path"
@@ -20,7 +24,7 @@
         </nav>
       </div>
       <div class="header-right">
-        <div class="search-box">
+        <div class="search-box pc-only">
           <el-icon><Search /></el-icon>
           <input
             type="text"
@@ -39,6 +43,37 @@
           </el-avatar>
         </div>
       </div>
+
+      <!-- 手机端导航菜单 -->
+      <el-drawer v-model="showMobileMenu" direction="ltr" size="280px" :show-close="true" class="mobile-menu-drawer">
+        <template #header>
+          <div class="mobile-menu-header">
+            <el-icon :size="24" color="#0066ff"><Collection /></el-icon>
+            <span class="logo-text">家乐园工具集合</span>
+          </div>
+        </template>
+        <div class="mobile-nav-menu">
+          <div
+            v-for="item in navItems"
+            :key="item.path"
+            class="mobile-nav-link"
+            :class="{ active: activeNav === item.path }"
+            @click="handleNavClick(item.path)"
+          >
+            <span>{{ item.name }}</span>
+            <el-icon><ArrowRight /></el-icon>
+          </div>
+        </div>
+        <div class="mobile-search-box">
+          <el-icon><Search /></el-icon>
+          <input
+            type="text"
+            placeholder="搜索工具..."
+            v-model="searchKeyword"
+            @keyup.enter="handleSearch"
+          />
+        </div>
+      </el-drawer>
 
       <!-- 用户中心抽屉 -->
       <el-drawer v-model="showUserCenter" title="用户中心" direction="rtl" size="400px">
@@ -182,10 +217,13 @@ import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { documentsApi, authApi } from '../api'
 import { useAuthStore } from '../stores/auth'
+import { Menu, ArrowRight } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
+
+const showMobileMenu = ref(false)
 
 const showUserCenter = ref(false)
 const showAvatarDialog = ref(false)
@@ -849,5 +887,175 @@ const handleCategoryClick = (name) => {
 
 :deep(body.dark-mode) .main-content {
   background: #1a1a2e;
+}
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+  .pc-only {
+    display: none !important;
+  }
+
+  .header {
+    padding: 0 12px;
+  }
+
+  .header-left {
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .logo-text {
+    font-size: 14px;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .main-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .sidebar-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sidebar-item {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .main-content {
+    padding: 12px;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .filter-right {
+    width: 100%;
+  }
+
+  .sort-select,
+  .filter-input {
+    width: 100%;
+  }
+}
+
+/* 手机端菜单按钮 */
+.menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: #f5f7fa;
+  border-radius: 6px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle .el-icon {
+  font-size: 20px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+/* 手机端菜单抽屉 */
+.mobile-menu-drawer :deep(.el-drawer__header) {
+  margin-bottom: 0;
+  padding: 16px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-header .logo-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.mobile-nav-menu {
+  padding: 12px 0;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-nav-link:hover {
+  background: #f5f7fa;
+  color: #333;
+}
+
+.mobile-nav-link.active {
+  background: #e6f0ff;
+  color: #0066ff;
+  font-weight: 500;
+}
+
+.mobile-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f7fa;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 12px 16px;
+}
+
+.mobile-search-box .el-icon {
+  color: #999;
+}
+
+.mobile-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  color: #333;
+}
+
+.mobile-search-box input::placeholder {
+  color: #999;
 }
 </style>

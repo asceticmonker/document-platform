@@ -801,4 +801,34 @@ onMounted(() => {
   margin-top: 24px;
   padding-bottom: 16px;
 }
+
+/* 手机端适配 */
+@media (max-width: 768px) {
+  .pagination-settings {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .page-size-select {
+    width: 100%;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .resource-card {
+    padding: 14px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+  }
+}
 </style>
