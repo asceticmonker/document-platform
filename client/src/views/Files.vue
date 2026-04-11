@@ -33,9 +33,7 @@
 
         <!-- 图标 -->
         <div class="file-icon">
-          <el-icon :size="48" :color="getFileIcon(file).color">
-            <component :is="getFileIcon(file).icon" />
-          </el-icon>
+          <img :src="getFileIcon(file)" :alt="file.originalname" />
         </div>
 
         <!-- 文件名 -->
@@ -298,18 +296,48 @@ const formatDate = (date) => {
 
 const getFileIcon = (file) => {
   const ext = file.originalname?.split('.').pop()?.toLowerCase() || ''
-  const imageExts = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp']
-  const docExts = ['doc', 'docx', 'pdf', 'txt', 'md']
-  const codeExts = ['js', 'ts', 'vue', 'jsx', 'tsx', 'py', 'java', 'cpp', 'c', 'h']
-  const videoExts = ['mp4', 'avi', 'mov', 'wmv', 'flv']
+  const imageExts = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg']
+  const docExts = ['doc', 'docx']
+  const pdfExts = ['pdf']
+  const txtExts = ['txt', 'md', 'json', 'xml', 'yaml', 'yml']
   const excelExts = ['xls', 'xlsx', 'csv']
+  const pptExts = ['ppt', 'pptx']
+  const videoExts = ['mp4', 'avi', 'mov', 'wmv', 'flv', 'mkv', 'webm']
+  const audioExts = ['mp3', 'wav', 'flac', 'aac', 'ogg', 'm4a']
+  const zipExts = ['zip', 'rar', '7z', 'tar', 'gz']
+  const codeExts = ['js', 'ts', 'vue', 'jsx', 'tsx', 'py', 'java', 'cpp', 'c', 'h', 'go', 'rs']
+  const exeExts = ['exe', 'msi', 'dmg', 'app']
 
-  if (imageExts.includes(ext)) return { icon: 'Picture', color: '#409eff' }
-  if (docExts.includes(ext)) return { icon: 'Document', color: '#67c23a' }
-  if (excelExts.includes(ext)) return { icon: 'Grid', color: '#e6a23c' }
-  if (videoExts.includes(ext)) return { icon: 'VideoCamera', color: '#f56c6c' }
-  if (codeExts.includes(ext)) return { icon: 'Document', color: '#909399' }
-  return { icon: 'Files', color: '#c0c4cc' }
+  const iconMap = {
+    pdf: '/pdf.svg',
+    word: '/word.svg',
+    excel: '/excel.svg',
+    ppt: '/ppt.svg',
+    image: '/image.svg',
+    video: '/video.svg',
+    audio: '/audio.svg',
+    zip: '/zip.svg',
+    gif: '/gif.svg',
+    txt: '/txt.svg',
+    exe: '/exe.svg',
+    app: '/app.svg',
+    folder: '/folder.svg',
+    email: '/email.svg',
+  }
+
+  if (imageExts.includes(ext)) return iconMap.image || '/image.svg'
+  if (docExts.includes(ext)) return iconMap.word || '/word.svg'
+  if (pdfExts.includes(ext)) return iconMap.pdf || '/pdf.svg'
+  if (txtExts.includes(ext)) return iconMap.txt || '/txt.svg'
+  if (excelExts.includes(ext)) return iconMap.excel || '/excel.svg'
+  if (pptExts.includes(ext)) return iconMap.ppt || '/ppt.svg'
+  if (videoExts.includes(ext)) return iconMap.video || '/video.svg'
+  if (audioExts.includes(ext)) return iconMap.audio || '/audio.svg'
+  if (zipExts.includes(ext)) return iconMap.zip || '/zip.svg'
+  if (codeExts.includes(ext)) return iconMap.txt || '/txt.svg'
+  if (exeExts.includes(ext)) return iconMap.exe || '/exe.svg'
+  if (ext === 'folder' || file.is_directory) return iconMap.folder || '/folder.svg'
+  return iconMap.unknown || '/unknown.svg'
 }
 
 // 上传表单
@@ -403,6 +431,12 @@ onMounted(() => {
 /* 图标 */
 .file-icon {
   margin-bottom: 12px;
+}
+
+.file-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 /* 文件名 */
